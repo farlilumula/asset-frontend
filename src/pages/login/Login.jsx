@@ -1,15 +1,23 @@
 import { useState } from "react";
 import "/src/style/Login.css";
 import { Mail, Lock } from "lucide-react";
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
 export default function Login() {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+    const [form, setForm] = useState({ username: '', password: '' });
+    const { loginUser } = useAuth();
+    const navigate = useNavigate();
     const [rememberMe, setRememberMe] = useState(false);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("Login:", { email, password, rememberMe });
+        try {
+            await loginUser(form);
+            navigate('/dashboard');
+        } catch {
+            alert('Login gagal');
+        }
     };
 
     return (
@@ -68,10 +76,10 @@ export default function Login() {
                             <div className="input-wrapper">
                                 <Mail className="icon" size={20} />
                                 <input
-                                    type="email"
+                                    type="text"
+                                    value={form.username}
+                                    onChange={(e) => setForm({...form, username: e.target.value})}
                                     required
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
                                     placeholder="user@kimiafarma.com"
                                 />
                             </div>
@@ -83,9 +91,9 @@ export default function Login() {
                                 <Lock className="icon" size={20} />
                                 <input
                                     type="password"
+                                    value={form.password}
+                                    onChange={(e) => setForm({...form, password: e.target.value})}
                                     required
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
                                     placeholder="Masukkan kata sandi"
                                 />
                             </div>

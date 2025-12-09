@@ -14,6 +14,7 @@ import './MasterData.css'
 // Import komponen tab
 import DepartemenTab from './tabs/DepartemenTab'
 import ItemCatalog from "./tabs/ItemCatalog.jsx";
+import EmployeeTab from './tabs/EmployeeTab.jsx'
 
 // Data untuk tabs
 const masterTabs = [
@@ -31,6 +32,13 @@ const masterTabs = [
         count: 12,
         component: DepartemenTab
     },
+    {
+        id: 'employees',
+        label: 'Employee',
+        icon: Building,
+        count: 12,
+        component: EmployeeTab
+    }
 ]
 
 export default function MasterData() {
